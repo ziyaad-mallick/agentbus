@@ -69,7 +69,7 @@ const MaxModels = 2000
 // idShape is a model name a list may hold: it becomes an agent's --model,
 // so it is the shape a model may have (run.ModelShape is the check that
 // counts; this keeps out anything that is plainly not a name).
-var idShape = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9._:/@+-]{0,199}$`)
+var idShape = regexp.MustCompile(`^~?[A-Za-z0-9][A-Za-z0-9._:/@+-]{0,199}$`)
 
 // labelOK is a label fit to show: one short line of printable text.
 func labelOK(s string) bool {

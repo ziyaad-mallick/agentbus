@@ -59,9 +59,10 @@ const MaxFolder = 4096
 
 // ModelShape is the shape of a model name: it is only ever the value of
 // --model. It takes OpenRouter's names too, such as
-// deepseek/deepseek-v4.1-flash or a name with a :free variant. It never starts
-// with a dash, so it is never read as a flag.
-var ModelShape = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9._:/-]{0,127}$`)
+// deepseek/deepseek-v4.1-flash, a name with a :free variant or a "latest"
+// alias such as ~anthropic/claude-sonnet-latest. It never starts with a dash,
+// so it is never read as a flag.
+var ModelShape = regexp.MustCompile(`^~?[A-Za-z0-9][A-Za-z0-9._:/-]{0,127}$`)
 
 // SessionShape is the shape of a session id, and of a turn id.
 var SessionShape = regexp.MustCompile(`^[A-Za-z0-9_-]{1,64}$`)

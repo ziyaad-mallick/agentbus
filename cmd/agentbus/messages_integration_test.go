@@ -581,7 +581,7 @@ func TestRunWithSessionRefusals(t *testing.T) {
 		{"no prompt", `{"model":"haiku"}`, badPrompt},
 		{"NUL", `{"prompt":"a\u0000b"}`, badPrompt},
 		{"over 256 KiB", `{"prompt":"` + strings.Repeat("a", 256<<10+1) + `"}`, badPrompt},
-		{"model as flag", `{"prompt":"a","model":"--x"}`, "model must match ^[A-Za-z0-9][A-Za-z0-9._:/-]{0,127}$"},
+		{"model as flag", `{"prompt":"a","model":"--x"}`, "model must match ^~?[A-Za-z0-9][A-Za-z0-9._:/-]{0,127}$"},
 		{"unknown field", `{"prompt":"a","bogus":1}`, badBody},
 		{"an agent not saved", `{"prompt":"a","agent":"nobody"}`,
 			`agent "nobody" is not a saved agent; GET /api/v0/agents lists them`},

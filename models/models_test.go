@@ -186,3 +186,12 @@ func TestVendorListsFollowPages(t *testing.T) {
 		t.Errorf("calls %v", seen)
 	}
 }
+
+// OpenRouter's "latest" aliases start with "~", such as
+// ~anthropic/claude-sonnet-latest. They are model names like any other.
+func TestModelListKeepsOpenRouterLatestAliases(t *testing.T) {
+	ms := IDs([]string{"~anthropic/claude-sonnet-latest", "~openai/gpt-mini-latest", "~", "~-x", "a~b"})
+	if got, want := ids(ms), "~anthropic/claude-sonnet-latest,~openai/gpt-mini-latest"; got != want {
+		t.Errorf("kept %q, want %q", got, want)
+	}
+}
